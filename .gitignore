@@ -1,0 +1,27 @@
+# Python and Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.jupyter/
+.pytest_cache/
+
+# Local environments and secrets
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# Local dataset/cache directories
+kagglehub_cache/
+data/
+datasets/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Temporary execution outputs
+test_run.ipynb
