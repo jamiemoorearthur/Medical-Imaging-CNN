@@ -20,16 +20,8 @@ DICOM image -> normalization -> 128x128 grayscale image
            -> flatten -> dense hidden layer -> dropout -> sigmoid output
 ```
 
-flowchart TD
-    A["1. Data Acquisition<br/>SIIM Dataset via KaggleHub"] --> B["2. DICOM Ingestion<br/>Image Files + Metadata"]
-    B --> C["3. Data Preprocessing<br/>Grayscale + 128×128 Normalisation"]
-    C --> D["4. Dataset Partitioning<br/>70% Training / 20% Validation / 10% Testing"]
-    D --> E["5. CNN Model Construction<br/>Convolution + Pooling + Dense Layers"]
-    E --> F["6. Hyperparameter Evaluation<br/>Dense Layer Sizes: 2–64"]
-    F --> G["7. Model Validation<br/>Validation Accuracy"]
-    G --> H["8. Final Model Testing<br/>Held-Out Test Dataset"]
-    H --> I["9. Model Export<br/>Keras / TensorFlow Lite"]
-    I --> J["10. Inference-Ready AI Component"]
+<img width="578" height="2172" alt="image" src="https://github.com/user-attachments/assets/8e91f812-f9d1-40c9-8643-4c1ddcd420b6" />
+
 
 The data split is 70% training, 20% validation, and 10% testing. The best configuration is selected using validation accuracy, then evaluated on the test set.
 
