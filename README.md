@@ -1,6 +1,6 @@
 # Medical Imaging CNN Classifier
 
-An educational TensorFlow project for classifying DICOM medical images with a small convolutional neural network (CNN). The notebook downloads or reuses the SIIM medical-images dataset, discovers DICOM files and metadata, preprocesses grayscale images, compares hidden-layer sizes from 2 through 64 neurons, and exports the best model.
+An Passion TensorFlow project for classifying DICOM medical images with a small convolutional neural network (CNN). The notebook downloads or reuses the SIIM medical-images dataset, discovers DICOM files and metadata, preprocesses grayscale images, compares hidden-layer sizes from 2 through 64 neurons, and exports the best model.
 
 ## Objectives
 
