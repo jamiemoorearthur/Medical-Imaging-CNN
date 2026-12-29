@@ -14,7 +14,7 @@ An educational TensorFlow project for classifying DICOM medical images with a sm
 
 ### On this dataset (100 scans)
 
-The pipeline runs end-to-end and all engineering components work correctly, but **100 images is too small to train a CNN**. With 70 training images the network cannot learn generalizable features, so validation accuracy sits near the 50 % chance baseline regardless of dense-layer width. This is the expected and honest outcome at this scale — not a bug.
+The pipeline runs end-to-end and all engineering components work correctly, but **100 images is too small to train a CNN**. With 70 training images the network cannot learn generalizable features, so validation accuracy sits near the 50 % chance baseline regardless of dense-layer width. This is the expected and honest outcome at this scale, not a bug.
 
 | Metric | Observed (10-image test set) | Why |
 |---|---|---|
