@@ -1,0 +1,38 @@
+# Reproducible experiment configuration
+# Edit this file to change hyperparameters or paths without touching notebook code.
+
+experiment:
+  name: "medical_imaging_cnn"
+  seed: 42
+  mlflow_tracking_uri: "./mlruns"   # local folder; swap for a remote URI in production
+
+data:
+  dataset_cache: "~/.cache/kagglehub/datasets/kmader/siim-medical-images/versions/6"
+  kaggle_dataset: "kmader/siim-medical-images"
+  image_size: [128, 128]
+  label_column: "Contrast"          # column in overview.csv used as the binary label
+  # label_audit_note: >
+  #   "Contrast" is a DICOM acquisition flag, not a clinically reviewed disease label.
+  #   Replace label_column with a radiologist-annotated column before any clinical use.
+  external_val_dir: null            # set to a folder path to enable external validation
+
+split:
+  train: 0.70
+  val:   0.20
+  test:  0.10
+  # Patient-level split: images whose filename prefix matches are kept together.
+  # Set to true once you have per-patient metadata; false falls back to random split.
+  patient_level: true
+
+model:
+  batch_size: 16
+  epochs: 5
+  dropout: 0.3
+  dense_neurons_search: [2, 4, 8, 16, 32, 64]
+  optimizer: "adam"
+  loss: "binary_crossentropy"
+
+output:
+  best_model_path: "medical_image_cnn_best.keras"
+  tflite_path: "medical_image_cnn_best.tflite"
+  reports_dir: "reports"
