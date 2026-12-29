@@ -1,20 +1,6 @@
 # Medical Imaging CNN Classifier
 
-A TensorFlow pipeline for classifying DICOM CT scans as contrast-enhanced or non-contrast. The project covers the full ML engineering workflow: data ingestion from DICOM, patient-level train/val/test splitting with leakage checks, a hyperparameter search over dense-layer widths, clinical metric reporting (sensitivity, specificity, ROC-AUC, confusion matrix), MLflow experiment tracking, and a reproducible `config.yaml`.
-
-## Dataset
-
-| Property | Value |
-|---|---|
-| Source | [SIIM Medical Images — Kaggle](https://www.kaggle.com/datasets/kmader/siim-medical-images) |
-| Modality | CT (computed tomography), grayscale |
-| Total scans | 100 DICOM files |
-| Unique patients | 100 (one scan per patient) |
-| Class balance | 50 contrast-enhanced / 50 non-contrast (perfectly balanced) |
-| Native resolution | 512 × 512 px · ~0.5 MB per file · ~50 MB total |
-| Resized for training | 128 × 128 px (single channel) |
-| Patient age range | 39–83 years (mean 67) |
-| Train / Val / Test | 70 / 20 / 10 split at the patient level — no patient appears in more than one partition |
+An educational TensorFlow project for classifying DICOM medical images with a small convolutional neural network (CNN). The notebook downloads or reuses the SIIM medical-images dataset, discovers DICOM files and metadata, preprocesses grayscale images, compares hidden-layer sizes from 2 through 64 neurons, and exports the best model.
 
 ## Objectives
 
@@ -70,6 +56,9 @@ DICOM image -> normalization -> 128x128 grayscale image
            -> Conv2D(16) -> max pooling -> Conv2D(32) -> max pooling
            -> flatten -> dense hidden layer -> dropout -> sigmoid output
 ```
+
+<img width="578" height="2172" alt="image" src="https://github.com/user-attachments/assets/8e91f812-f9d1-40c9-8643-4c1ddcd420b6" />
+
 
 The data split is 70% training, 20% validation, and 10% testing. The best configuration is selected using validation accuracy, then evaluated on the test set.
 
